@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Booking System - Book Your Flights Online</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Homepage.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>✈️ Flight Booking System</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            <a href="{{ url_for('loginpage') }}">Log In</a>
+        </div>
+    </div>
+    
+    <div class="banner">
+        <h1>Flight Booking System</h1>
+        <p class="banner-subtitle">Book and manage flights with ease. Your journey starts here.</p>
+        <a href="{{ url_for('registerpage') }}" class="btn btn-primary">Create Free Account</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" style="max-width:800px;margin:20px auto;padding:12px 16px;border-radius:8px;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="features-section">
+        <h2>Why choose our Flight Booking System?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✈️</div>
+                <h3>Flight Management</h3>
+                <p>Create and manage flight schedules with origin, destination, times, and pricing.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎫</div>
+                <h3>Easy Bookings</h3>
+                <p>Book flights quickly with passenger information and seat selection.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Real-time Reports</h3>
+                <p>View booking statistics, revenue reports, and flight analytics.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Search & Filter</h3>
+                <p>Find flights by route, date, airline, or price quickly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Processing</h3>
+                <p>Instant booking confirmations with unique reference numbers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Reliable</h3>
+                <p>Your data is protected with secure authentication and local database storage.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="benefits-section">
+        <h2>Simple 4-step booking process</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Create Account</h3>
+                <p>Register for a free account to start managing flights and bookings.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Add Flights</h3>
+                <p>Create flight schedules with all necessary details like routes, times, and pricing.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Book Flights</h3>
+                <p>Customers can book flights with passenger details and receive confirmation.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Track & Report</h3>
+                <p>Monitor bookings, revenue, and flight statistics through comprehensive reports.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-top: 0;">
+        <h2 style="color: white;">Traditional vs Digital Booking</h2>
+        <div class="features-grid">
+            <div class="feature-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                <div class="feature-icon">📞</div>
+                <h3>Before: Phone Calls</h3>
+                <p>Manual booking through phone calls, paper records, and hard-to-track reservations.</p>
+            </div>
+            <div class="feature-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                <div class="feature-icon">💻</div>
+                <h3>Now: Digital Platform</h3>
+                <p>Automated booking system with instant confirmations, real-time availability, and detailed reports.</p>
+            </div>
+        </div>
+    </div>
+   
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Flight Booking System. All rights reserved.</p>
+            <div class="office">
+                <h3>About</h3>
+                <p>Streamlining flight booking and management for airlines and travel agencies.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

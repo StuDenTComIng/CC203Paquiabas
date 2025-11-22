@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Flight Booking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Aboutpage.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>✈️ Flight Booking System</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            {% if 'username' in session %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('loginpage') }}">Log In</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="banner">
+        <h1>About Flight Booking System</h1>
+        <p>Streamline flight management and booking operations</p>
+    </div>
+    
+    <div class="about-section">
+        <h2>Our Mission</h2>
+        <p>Flight Booking System helps airlines and travel agencies replace manual booking processes with a reliable digital platform. We designed it for administrators who need fast access to flight schedules, passenger bookings, and revenue data without flipping through spreadsheets.</p>
+        <p>Every flight is searchable, bookings are traceable, and reports are generated instantly—allowing managers to focus on operations rather than managing data manually.</p>
+    </div>
+
+    <div class="benefits-section">
+        <h2>What you can manage</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3>✈️ Flight Schedules</h3>
+                <p>Create and manage flight schedules with origin, destination, departure and arrival times.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>💰 Pricing Management</h3>
+                <p>Set prices per flight and track revenue from confirmed bookings.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🎫 Booking System</h3>
+                <p>Process bookings with passenger information, seat selection, and special requests.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>📊 Booking History</h3>
+                <p>Track every booking with reference numbers, timestamps, and status updates.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🪑 Seat Management</h3>
+                <p>Monitor available seats, booked seats, and total capacity per flight.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>📈 Revenue Reports</h3>
+                <p>Generate summaries by route, airline, or date to guide business decisions.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🔍 Quick Search</h3>
+                <p>Find flights and bookings instantly during customer inquiries.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🔐 Secure & Local</h3>
+                <p>Data stays in your device's local database with password-protected access.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="values-section">
+        <h2>From spreadsheets to insights</h2>
+        <div class="values">
+            <div class="value-item">
+                <h3>Before: Manual Records</h3>
+                <p>Staff rely on spreadsheets where bookings are manually entered and totals are recalculated every day.</p>
+            </div>
+            <div class="value-item">
+                <h3>Now: Central Dashboard</h3>
+                <p>Update a flight schedule once and share the same information with booking agents and managers in real time.</p>
+            </div>
+            <div class="value-item">
+                <h3>Designed for Travel Industry</h3>
+                <p>Built with the realities of airline operations—offline support, simple forms, currency formatting, and route-level analytics.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="contact-section">
+        <h2>Ready to modernize your booking system?</h2>
+        <p>Create an account today and start managing flights and bookings efficiently.</p>
+        <a href="{{ url_for('registerpage') }}" class="btn-primary">Get Started Free</a>
+    </div>
+    
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Flight Booking System. All rights reserved.</p>
+            <p>Helping airlines manage bookings with clarity, efficiency, and reliability.</p>
+        </div>
+    </div>
+</body>
+</html>

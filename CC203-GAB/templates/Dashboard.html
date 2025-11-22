@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Flight Booking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Dashboard.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>✈️ Flight Booking System</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="welcome-section">
+            <h1>Welcome, {{ username }}! 👋</h1>
+            <p class="motivational-text">Manage flights and bookings efficiently with our flight booking system.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">✈️</div>
+                <div class="stat-content">
+                    <h3>{{ total_flights }}</h3>
+                    <p>Total Flights</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎫</div>
+                <div class="stat-content">
+                    <h3>{{ total_bookings }}</h3>
+                    <p>Total Bookings</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <h3>{{ confirmed_bookings }}</h3>
+                    <p>Confirmed Bookings</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <h3>${{ '{:,.2f}'.format(total_revenue) }}</h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💵</div>
+                <div class="stat-content">
+                    <h3>${{ '{:,.2f}'.format(avg_flight_price) }}</h3>
+                    <p>Average Flight Price</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🪑</div>
+                <div class="stat-content">
+                    <h3>{{ total_available_seats }}</h3>
+                    <p>Available Seats</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>➕ Add New Flight</h2>
+            <p class="form-hint">
+                Create a new flight schedule with origin, destination, departure and arrival times, pricing, and seat availability.
+            </p>
+            <form action="{{ url_for('create_flight') }}" method="POST" class="habit-form">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="flight_number">Flight Number <span class="required">*</span></label>
+                        <input id="flight_number" type="text" name="flight_number" placeholder="e.g., AA123" required>
+                        <small class="field-helper">Unique flight identifier.</small>
+                    </div>
+                    <div class="form-field">
+                        <label for="airline">Airline <span class="required">*</span></label>
+                        <input id="airline" type="text" name="airline" placeholder="e.g., American Airlines" required>
+                        <small class="field-helper">Airline company name.</small>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="origin">Origin <span class="required">*</span></label>
+                        <input id="origin" type="text" name="origin" placeholder="e.g., New York (JFK)" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="destination">Destination <span class="required">*</span></label>
+                        <input id="destination" type="text" name="destination" placeholder="e.g., Los Angeles (LAX)" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="departure_time">Departure Time <span class="required">*</span></label>
+                        <input id="departure_time" type="datetime-local" name="departure_time" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="arrival_time">Arrival Time <span class="required">*</span></label>
+                        <input id="arrival_time" type="datetime-local" name="arrival_time" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="price">Price ($) <span class="required">*</span></label>
+                        <input id="price" type="number" step="0.01" min="0" name="price" placeholder="e.g., 299.99" required>
+                        <small class="field-helper">Price per seat.</small>
+                    </div>
+                    <div class="form-field">
+                        <label for="total_seats">Total Seats <span class="required">*</span></label>
+                        <input id="total_seats" type="number" min="1" name="total_seats" placeholder="e.g., 150" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="available_seats">Available Seats <span class="required">*</span></label>
+                        <input id="available_seats" type="number" min="0" name="available_seats" placeholder="e.g., 150" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="aircraft_type">Aircraft Type</label>
+                        <input id="aircraft_type" type="text" name="aircraft_type" placeholder="e.g., Boeing 737">
+                    </div>
+                    <div class="form-field">
+                        <label for="status">Status</label>
+                        <select id="status" name="status">
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="On Time">On Time</option>
+                            <option value="Delayed">Delayed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <button type="submit" class="btn-primary">Add Flight</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>🎫 Create Booking</h2>
+            <form action="{{ url_for('create_booking') }}" method="POST" class="habit-form">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="flight_id">Select Flight <span class="required">*</span></label>
+                        <select id="flight_id" name="flight_id" required>
+                            <option value="">Select Flight</option>
+                            {% for flight in recent_flights %}
+                                <option value="{{ flight.id }}">{{ flight.flight_number }} - {{ flight.origin }} to {{ flight.destination }} ({{ flight.departure_time.strftime('%Y-%m-%d %H:%M') }}) - ${{ '{:,.2f}'.format(flight.price) }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="passenger_name">Passenger Name <span class="required">*</span></label>
+                        <input id="passenger_name" type="text" name="passenger_name" placeholder="e.g., John Doe" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input id="email" type="email" name="email" placeholder="e.g., john@example.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="phone">Phone <span class="required">*</span></label>
+                        <input id="phone" type="text" name="phone" placeholder="e.g., +1-555-123-4567" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="seats_count">Number of Seats <span class="required">*</span></label>
+                        <input id="seats_count" type="number" min="1" name="seats_count" placeholder="1" value="1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="special_requests">Special Requests</label>
+                        <textarea id="special_requests" name="special_requests" placeholder="Dietary requirements, wheelchair assistance, etc." rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <button type="submit" class="btn-primary">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>✈️ Flight Schedule</h2>
+            {% if recent_flights %}
+            <div class="habits-grid">
+                {% for flight in recent_flights %}
+                <div class="habit-card">
+                    <div class="habit-header">
+                        <h3>{{ flight.flight_number }} · {{ flight.airline }}</h3>
+                        <span class="habit-category">{{ flight.status }}</span>
+                    </div>
+                    <p class="habit-description"><strong>Route:</strong> {{ flight.origin }} → {{ flight.destination }}</p>
+                    <p class="habit-description">
+                        <strong>Departure:</strong> {{ flight.departure_time.strftime('%Y-%m-%d %H:%M') }} · 
+                        <strong>Arrival:</strong> {{ flight.arrival_time.strftime('%Y-%m-%d %H:%M') }}
+                    </p>
+                    {% if flight.aircraft_type %}
+                        <p class="habit-description"><strong>Aircraft:</strong> {{ flight.aircraft_type }}</p>
+                    {% endif %}
+                    <div class="habit-stats">
+                        <span class="stat-badge">💰 Price: ${{ '{:,.2f}'.format(flight.price) }}</span>
+                        <span class="stat-badge">🪑 Available: {{ flight.remaining_seats() }}/{{ flight.total_seats }}</span>
+                        <span class="stat-badge">🎫 Booked: {{ flight.booked_seats() }}</span>
+                    </div>
+                    <div class="habit-actions">
+                        <button class="btn-edit" onclick="toggleEditForm({{ flight.id }})">✏️ Update</button>
+                        <form action="{{ url_for('delete_flight', flight_id=flight.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this flight?');">
+                            <button type="submit" class="btn-delete">🗑️ Remove</button>
+                        </form>
+                    </div>
+                    <div id="edit-form-{{ flight.id }}" class="edit-form" style="display:none;">
+                        <form action="{{ url_for('edit_flight', flight_id=flight.id) }}" method="POST">
+                            <input type="text" name="flight_number" value="{{ flight.flight_number }}" placeholder="Flight Number" required>
+                            <input type="text" name="airline" value="{{ flight.airline }}" placeholder="Airline" required>
+                            <input type="text" name="origin" value="{{ flight.origin }}" placeholder="Origin" required>
+                            <input type="text" name="destination" value="{{ flight.destination }}" placeholder="Destination" required>
+                            <input type="datetime-local" name="departure_time" value="{{ flight.departure_time.strftime('%Y-%m-%dT%H:%M') }}" required>
+                            <input type="datetime-local" name="arrival_time" value="{{ flight.arrival_time.strftime('%Y-%m-%dT%H:%M') }}" required>
+                            <input type="number" step="0.01" min="0" name="price" value="{{ flight.price }}" placeholder="Price" required>
+                            <input type="number" min="0" name="available_seats" value="{{ flight.available_seats }}" placeholder="Available Seats" required>
+                            <input type="number" min="1" name="total_seats" value="{{ flight.total_seats }}" placeholder="Total Seats" required>
+                            <input type="text" name="aircraft_type" value="{{ flight.aircraft_type or '' }}" placeholder="Aircraft Type">
+                            <select name="status">
+                                <option value="Scheduled" {% if flight.status == 'Scheduled' %}selected{% endif %}>Scheduled</option>
+                                <option value="On Time" {% if flight.status == 'On Time' %}selected{% endif %}>On Time</option>
+                                <option value="Delayed" {% if flight.status == 'Delayed' %}selected{% endif %}>Delayed</option>
+                                <option value="Cancelled" {% if flight.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                            </select>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                                <button type="button" class="btn-secondary" onclick="toggleEditForm({{ flight.id }})">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p class="empty-state">No flights scheduled yet. Add your first flight above! ✈️</p>
+            {% endif %}
+        </div>
+
+        {% if recent_bookings %}
+        <div class="card">
+            <h2>🎫 Recent Bookings</h2>
+            <div class="activity-list">
+                {% for booking in recent_bookings %}
+                <div class="activity-item">
+                    <span class="activity-icon">🎫</span>
+                    <div class="activity-content">
+                        <strong>{{ booking.booking_reference }} - {{ booking.passenger_name }}</strong>
+                        <span class="activity-date">
+                            Flight: {{ booking.flight.flight_number }} ({{ booking.flight.origin }} → {{ booking.flight.destination }}) · 
+                            ${{ '{:,.2f}'.format(booking.total_price) }} · 
+                            {{ booking.seats_count }} seat(s) · 
+                            {{ booking.booked_at.strftime('%b %d, %Y %I:%M %p') }} · 
+                            Status: {{ booking.status }}
+                        </span>
+                    </div>
+                    <form action="{{ url_for('delete_booking', booking_id=booking.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Cancel this booking?');">
+                        <button type="submit" class="btn-delete">Cancel</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <h2>Account Settings</h2>
+            <form action="{{ url_for('change_password') }}" method="POST" class="settings-form">
+                <h3>Change Password</h3>
+                <input type="password" name="current_password" placeholder="Current Password" required>
+                <input type="password" name="new_password" placeholder="New Password" required>
+                <button type="submit" class="btn-primary">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Flight Booking System. Manage flights and bookings efficiently.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleEditForm(flightId) {
+            const form = document.getElementById('edit-form-' + flightId);
+            if (form.style.display === 'none' || form.style.display === '') {
+                form.style.display = 'block';
+            } else {
+                form.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
